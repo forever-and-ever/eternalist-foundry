@@ -11,7 +11,7 @@ homepage = "https://eternalist.moe/"
 keywords = ["ci", "release", "rust", "testing"]
 license = "MIT"
 readme = "README.md"
-repository = "https://github.com/aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa/eternalist-foundry"
+repository = "https://github.com/forever-and-ever/eternalist-foundry"
 rust-version = "1.98.1"
 version = "0.1.0"
 

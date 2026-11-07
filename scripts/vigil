@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly expected_login=aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa
+readonly expected_login=forever-and-ever
 readonly terminal_job_failures='["action_required","cancelled","failure","stale","startup_failure","timed_out"]'
 
 usage() {

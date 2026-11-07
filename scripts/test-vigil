@@ -11,10 +11,10 @@ set -eu
 
 case "$1 $2" in
     'api user')
-        printf '%s\n' aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa
+        printf '%s\n' forever-and-ever
         ;;
     'repo view')
-        printf '%s\n' aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa/example
+        printf '%s\n' forever-and-ever/example
         ;;
     'run view')
         run=$3
@@ -25,16 +25,16 @@ case "$1 $2" in
         printf '%s\n' "$count" >"$state"
         case $run:$count in
             7:1)
-                printf '%s\n' '{"status":"in_progress","conclusion":"","createdAt":"2026-08-11T00:00:00Z","updatedAt":"2026-08-11T00:00:02Z","url":"https://github.com/aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa/example/actions/runs/7","jobs":[{"name":"proof","status":"in_progress","conclusion":"","startedAt":"2026-08-11T00:00:01Z","completedAt":"0001-01-01T00:00:00Z","steps":[]}]}'
+                printf '%s\n' '{"status":"in_progress","conclusion":"","createdAt":"2026-08-11T00:00:00Z","updatedAt":"2026-08-11T00:00:02Z","url":"https://github.com/forever-and-ever/example/actions/runs/7","jobs":[{"name":"proof","status":"in_progress","conclusion":"","startedAt":"2026-08-11T00:00:01Z","completedAt":"0001-01-01T00:00:00Z","steps":[]}]}'
                 ;;
             7:*)
-                printf '%s\n' '{"status":"completed","conclusion":"success","createdAt":"2026-08-11T00:00:00Z","updatedAt":"2026-08-11T00:00:09Z","url":"https://github.com/aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa/example/actions/runs/7","jobs":[{"name":"proof","status":"completed","conclusion":"success","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:09Z","steps":[{"name":"execute","status":"completed","conclusion":"success","startedAt":"2026-08-11T00:00:02Z","completedAt":"2026-08-11T00:00:09Z"}]}]}'
+                printf '%s\n' '{"status":"completed","conclusion":"success","createdAt":"2026-08-11T00:00:00Z","updatedAt":"2026-08-11T00:00:09Z","url":"https://github.com/forever-and-ever/example/actions/runs/7","jobs":[{"name":"proof","status":"completed","conclusion":"success","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:09Z","steps":[{"name":"execute","status":"completed","conclusion":"success","startedAt":"2026-08-11T00:00:02Z","completedAt":"2026-08-11T00:00:09Z"}]}]}'
                 ;;
             8:1)
-                printf '%s\n' '{"status":"in_progress","conclusion":"","createdAt":"2026-08-11T00:00:00Z","updatedAt":"2026-08-11T00:00:04Z","url":"https://github.com/aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa/example/actions/runs/8","jobs":[{"name":"runtime","status":"completed","conclusion":"failure","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:04Z","steps":[{"name":"execute","status":"completed","conclusion":"failure","startedAt":"2026-08-11T00:00:02Z","completedAt":"2026-08-11T00:00:04Z"}]},{"name":"artifact","status":"in_progress","conclusion":"","startedAt":"2026-08-11T00:00:01Z","completedAt":"0001-01-01T00:00:00Z","steps":[]}]}'
+                printf '%s\n' '{"status":"in_progress","conclusion":"","createdAt":"2026-08-11T00:00:00Z","updatedAt":"2026-08-11T00:00:04Z","url":"https://github.com/forever-and-ever/example/actions/runs/8","jobs":[{"name":"runtime","status":"completed","conclusion":"failure","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:04Z","steps":[{"name":"execute","status":"completed","conclusion":"failure","startedAt":"2026-08-11T00:00:02Z","completedAt":"2026-08-11T00:00:04Z"}]},{"name":"artifact","status":"in_progress","conclusion":"","startedAt":"2026-08-11T00:00:01Z","completedAt":"0001-01-01T00:00:00Z","steps":[]}]}'
                 ;;
             8:*)
-                printf '%s\n' '{"status":"completed","conclusion":"failure","createdAt":"2026-08-11T00:00:00Z","updatedAt":"2026-08-11T00:00:09Z","url":"https://github.com/aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa/example/actions/runs/8","jobs":[{"name":"runtime","status":"completed","conclusion":"failure","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:04Z","steps":[{"name":"execute","status":"completed","conclusion":"failure","startedAt":"2026-08-11T00:00:02Z","completedAt":"2026-08-11T00:00:04Z"}]},{"name":"artifact","status":"completed","conclusion":"success","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:08Z","steps":[{"name":"package","status":"completed","conclusion":"success","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:08Z"}]}]}'
+                printf '%s\n' '{"status":"completed","conclusion":"failure","createdAt":"2026-08-11T00:00:00Z","updatedAt":"2026-08-11T00:00:09Z","url":"https://github.com/forever-and-ever/example/actions/runs/8","jobs":[{"name":"runtime","status":"completed","conclusion":"failure","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:04Z","steps":[{"name":"execute","status":"completed","conclusion":"failure","startedAt":"2026-08-11T00:00:02Z","completedAt":"2026-08-11T00:00:04Z"}]},{"name":"artifact","status":"completed","conclusion":"success","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:08Z","steps":[{"name":"package","status":"completed","conclusion":"success","startedAt":"2026-08-11T00:00:01Z","completedAt":"2026-08-11T00:00:08Z"}]}]}'
                 ;;
             *) exit 64 ;;
         esac
@@ -49,7 +49,7 @@ export VIGIL_FAKE_STATE="$cell/state"
 
 success=$("$root/scripts/vigil" await --interval 1 --timeout 5 7)
 printf '%s\n' "$success" | jq -e '
-    .repository == "aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa/example" and
+    .repository == "forever-and-ever/example" and
     .run == 7 and .state == "completed" and .conclusion == "success" and
     .wall_seconds == 9 and .runner_seconds == 8 and
     .slow_jobs == [{"name":"proof","conclusion":"success","seconds":8}] and
@@ -59,7 +59,7 @@ printf '%s\n' "$success" | jq -e '
 
 rm -f "$VIGIL_FAKE_STATE"
 if failure=$("$root/scripts/vigil" await --interval 1 --timeout 5 \
-    'https://github.com/aoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoaoa/example/actions/runs/8')
+    'https://github.com/forever-and-ever/example/actions/runs/8')
 then
     printf '%s\n' 'vigil admitted a failed job' >&2
     exit 1
