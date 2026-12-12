@@ -110,11 +110,16 @@ jobs:
         if: ${{ contains(matrix.laws, 'source') }}
         shell: bash
         run: actionlint
-      - name: Install pinned native packager
-        if: ${{ contains(matrix.laws, 'artifact') && (matrix.delivery == 'dmg' || matrix.delivery == 'nsis-current-user') }}
+      - name: Install pinned native packager for DMG
+        if: ${{ contains(matrix.laws, 'artifact') && matrix.delivery == 'dmg' }}
         uses: taiki-e/install-action@7f4eb899022d8fe70b20c4f3de697aa85c309026 # v2.85.11
-        with:
+        with: &native-packager
           tool: cargo-packager@0.11.8
+      - name: Install pinned native packager for NSIS
+        if: ${{ contains(matrix.laws, 'artifact') && matrix.delivery == 'nsis-current-user' }}
+        # Windows Git Bash can lack unzip. This pin also accepts the runner's 7-Zip.
+        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        with: *native-packager
       - name: Execute and seal proof
         shell: bash
         env:
